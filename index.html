@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Business Profit Calculator | Small Business Tools</title>
+    <meta name="description" content="A comprehensive profit and production calculator for small food businesses like spice powders, snacks, and dosa mix.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- html2pdf.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" id="calculator-app">
+        <header>
+            <div class="logo">
+                <h1><i data-lucide="calculator"></i> ProfitCalc</h1>
+            </div>
+            <div class="controls">
+                <div class="theme-switch-wrapper">
+                    <label class="theme-switch" for="checkbox">
+                        <input type="checkbox" id="checkbox" />
+                        <div class="slider">
+                            <i data-lucide="sun" style="width: 14px; color: #f1c40f;"></i>
+                            <i data-lucide="moon" style="width: 14px; color: #f1c40f;"></i>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="calculator-grid">
+                <!-- SECTION 1: COST PER KG CALCULATOR -->
+                <section class="card">
+                    <h2><i data-lucide="package"></i> Cost per KG</h2>
+                    <div class="form-group">
+                        <label for="cost-per-kg">Cost per KG (₹)</label>
+                        <input type="number" id="cost-per-kg" placeholder="e.g. 200" step="0.01">
+                    </div>
+                    <div class="result-box">
+                        <div class="result-item">
+                            <span class="result-label">Cost per gram:</span>
+                            <span class="result-value">₹<span id="cost-per-gram-display">0.00</span></span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 2: PACKET PRODUCTION CALCULATOR -->
+                <section class="card">
+                    <h2><i data-lucide="boxes"></i> Production</h2>
+                    <div class="form-group">
+                        <label for="total-kg">Total KG Available</label>
+                        <input type="number" id="total-kg" placeholder="e.g. 10" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="packet-size">Packet Size</label>
+                        <select id="packet-size">
+                            <option value="50">50g</option>
+                            <option value="100" selected>100g</option>
+                            <option value="200">200g</option>
+                            <option value="250">250g</option>
+                            <option value="500">500g</option>
+                            <option value="1000">1kg (1000g)</option>
+                        </select>
+                    </div>
+                    <div class="result-box">
+                        <div class="result-item">
+                            <span class="result-label">Total grams:</span>
+                            <span class="result-value"><span id="total-grams-display">0</span>g</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Total packets:</span>
+                            <span class="result-value"><span id="total-packets-display">0</span></span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 3: OPERATIONAL COSTS -->
+                <section class="card">
+                    <h2><i data-lucide="truck"></i> Operational Costs</h2>
+                    <div class="form-group">
+                        <label for="packing-cost">Packing Cost (₹ per Packet)</label>
+                        <input type="number" id="packing-cost" placeholder="e.g. 2" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="transport-cost">Transport Cost (₹ Total)</label>
+                        <input type="number" id="transport-cost" placeholder="e.g. 500" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="other-costs">Other Costs (₹ Total)</label>
+                        <input type="number" id="other-costs" placeholder="e.g. 100" step="1">
+                    </div>
+                    <div class="result-box">
+                        <div class="result-item">
+                            <span class="result-label">Expenses / Packet:</span>
+                            <span class="result-value">₹<span id="extra-cost-per-packet-display">0.00</span></span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 4: COST, SELLING PRICE & PROFIT -->
+                <section class="card">
+                    <h2><i data-lucide="trending-up"></i> Price & Profit</h2>
+                    <div class="form-group">
+                        <label for="selling-price">Selling Price per Packet (₹)</label>
+                        <input type="number" id="selling-price" placeholder="e.g. 50" step="0.01">
+                    </div>
+                    <div class="result-box">
+                        <div class="result-item">
+                            <span class="result-label">Cost per packet:</span>
+                            <span class="result-value">₹<span id="cost-per-packet-display">0.00</span></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Gross Profit:</span>
+                            <span class="result-value">₹<span id="profit-per-packet-display">0.00</span></span>
+                        </div>
+                        <div class="result-divider"></div>
+                        <div class="result-item highlighted">
+                            <span class="result-label">Net Profit / Packet:</span>
+                            <span class="result-value">₹<span id="net-profit-final-display">0.00</span></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Profit Margin:</span>
+                            <span class="result-value"><span id="profit-margin-display">0</span>%</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 5: COMMISSION CALCULATOR -->
+                <section class="card">
+                    <h2><i data-lucide="percent"></i> Commission</h2>
+                    <div class="form-group">
+                        <label for="commission-percent">Commission Percentage (%)</label>
+                        <input type="number" id="commission-percent" placeholder="e.g. 10" step="0.1">
+                    </div>
+                    <div class="result-box">
+                        <div class="result-item">
+                            <span class="result-label">Commission amount:</span>
+                            <span class="result-value">₹<span id="commission-amount-display">0.00</span></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Net amount received:</span>
+                            <span class="result-value">₹<span id="net-received-display">0.00</span></span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 6: TARGET PROFIT CALCULATOR -->
+                <section class="card">
+                    <h2><i data-lucide="target"></i> Target Profit</h2>
+                    <div class="form-group">
+                        <label for="target-profit">Target Profit Goal (₹)</label>
+                        <input type="number" id="target-profit" placeholder="e.g. 5000" step="1">
+                    </div>
+                    <div class="result-box">
+                        <div class="result-item">
+                            <span class="result-label">Packets to sell:</span>
+                            <span class="result-value"><span id="packets-to-sell-display">0</span></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Total KG required:</span>
+                            <span class="result-value"><span id="kg-required-display">0.00</span> KG</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: PROFIT ANALYSIS -->
+                <section class="card analysis-card">
+                    <h2><i data-lucide="bar-chart-3"></i> Business Analysis</h2>
+                    <div id="analysis-container" class="analysis-status status-neutral">
+                        <div class="analysis-header">
+                            <span id="analysis-title">Awaiting Data</span>
+                            <i id="analysis-icon" data-lucide="activity"></i>
+                        </div>
+                        <p id="analysis-text">Enter your costs and selling price to see the business health analysis.</p>
+                    </div>
+                </section>
+
+                <!-- SECTION 7: BUSINESS SUMMARY -->
+                <section class="card summary-card" id="summary-section">
+                    <h2><i data-lucide="file-text"></i> Business Summary</h2>
+                    <div class="summary-grid">
+                        <div class="result-box summary-item">
+                            <h3><i data-lucide="info"></i> Production Info</h3>
+                            <div class="result-item">
+                                <span class="result-label">Cost / KG:</span>
+                                <span class="result-value">₹<span id="sum-cost-kg">0.00</span></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Packet Size:</span>
+                                <span class="result-value"><span id="sum-packet-size">0</span>g</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Total Packets:</span>
+                                <span class="result-value"><span id="sum-total-packets">0</span></span>
+                            </div>
+                        </div>
+                        
+                        <div class="result-box summary-item">
+                            <h3><i data-lucide="wallet"></i> Cost Breakdown / Unit</h3>
+                            <div class="result-item">
+                                <span class="result-label">Raw Material:</span>
+                                <span class="result-value">₹<span id="sum-raw-cost">0.00</span></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Packing Cost:</span>
+                                <span class="result-value">₹<span id="sum-packing-cost">0.00</span></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Transport & Other:</span>
+                                <span class="result-value">₹<span id="sum-other-cost">0.00</span></span>
+                            </div>
+                            <div class="result-item divider"></div>
+                            <div class="result-item">
+                                <span class="result-label">Total Cost/Unit:</span>
+                                <span class="result-value">₹<span id="sum-cost-packet">0.00</span></span>
+                            </div>
+                        </div>
+
+                        <div class="result-box summary-item">
+                            <h3><i data-lucide="trending-up"></i> Sales & Revenue</h3>
+                            <div class="result-item">
+                                <span class="result-label">Selling Price:</span>
+                                <span class="result-value">₹<span id="sum-selling-price">0.00</span></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Commission:</span>
+                                <span class="result-value">(-₹<span id="sum-commission">0.00</span>)</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Net Received:</span>
+                                <span class="result-value">₹<span id="sum-net-received">0.00</span></span>
+                            </div>
+                        </div>
+
+                        <div class="result-box summary-item prominent">
+                            <h3><i data-lucide="award"></i> Final Profit Analysis</h3>
+                            <div class="result-item">
+                                <span class="result-label">Profit per Unit:</span>
+                                <span class="result-value">₹<span id="sum-profit-packet">0.00</span></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Batch Net Profit:</span>
+                                <span class="result-value" style="font-size: 1.3rem;">₹<span id="sum-net-profit">0.00</span></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Profit Margin:</span>
+                                <span class="result-value"><span id="sum-margin">0</span>%</span>
+                            </div>
+                            <div class="result-item divider"></div>
+                            <div class="result-item">
+                                <span class="result-label">Target Goal:</span>
+                                <span class="result-value">₹<span id="sum-target-goal">0.00</span></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Packets Needed:</span>
+                                <span class="result-value"><span id="sum-packets-needed">0</span></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">KG Required:</span>
+                                <span class="result-value"><span id="sum-kg-required">0.00</span> KG</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-outline" id="reset-btn">
+                    <i data-lucide="refresh-cw" style="width: 18px;"></i> Reset All
+                </button>
+                <button class="btn btn-primary" id="copy-btn">
+                    <i data-lucide="copy" style="width: 18px;"></i> Copy Results
+                </button>
+                <button class="btn btn-secondary" id="download-btn">
+                    <i data-lucide="download" style="width: 18px;"></i> Download PDF
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
